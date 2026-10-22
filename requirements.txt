@@ -1,0 +1,6 @@
+anthropic
+chromadb
+pypdf
+sentence-transformers
+streamlit
+python-dotenv
