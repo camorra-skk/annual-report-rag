@@ -2,6 +2,8 @@
 
 > Ask questions about any company's annual report in natural language and get grounded, source-cited answers.
 
+![The app answering a question about Infosys and listing the source pages it used](images/app.png)
+
 ## What it does
 
 Upload any PDF annual report → type a question → get a precise answer with the exact pages it came from.
@@ -15,6 +17,8 @@ Built to demonstrate a production-quality RAG (Retrieval-Augmented Generation) p
 - **Source attribution** — every answer shows which pages were used
 - **Honest about gaps** — says "I don't know" when the answer isn't in the document
 - **Error handling** — catches oversized PDFs, empty PDFs, and API failures
+
+![The app declining to answer an unrelated question, with no sources used](images/app-no-answer.png)
 
 ## Architecture
 
