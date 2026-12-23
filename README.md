@@ -1,5 +1,3 @@
-Markdown · README.md
-
 # Annual Report RAG
 
 > Ask questions about any company's annual report in natural language and get grounded, source-cited answers.
@@ -82,7 +80,7 @@ Tested on the Infosys FY2026 Integrated Annual Report (383 pages, 3,444 chunks):
 
 **Chunk overlap (50 chars)** — prevents answers from being lost at chunk boundaries.
 
-**Score threshold filtering** — chunks scoring below 0.3 cosine similarity are dropped before reaching Claude, reducing noise.
+**Score threshold filtering** — chunks with a cosine similarity score of 0.1 or lower are dropped before reaching Claude, reducing noise.
 
 **Ephemeral ChromaDB** — in-memory storage means no persistence between sessions, keeping the app stateless and easy to deploy.
 
