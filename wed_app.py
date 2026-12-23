@@ -1,3 +1,5 @@
+"""Week 9 Wed: first Streamlit UI for the RAG pipeline: type a question about the Infosys annual report."""
+
 import streamlit as st
 import os
 os.environ["TOKENIZERS_PARALLELISM"] = "false"

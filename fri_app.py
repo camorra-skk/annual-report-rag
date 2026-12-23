@@ -1,3 +1,5 @@
+"""Streamlit app: upload an annual report PDF, ask questions and get answers with source pages (final Week 9 version)."""
+
 import streamlit as st
 import os
 import tempfile

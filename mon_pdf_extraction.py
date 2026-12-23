@@ -1,3 +1,5 @@
+"""RAG pipeline: ingest() indexes a PDF in ChromaDB, and ask() retrieves the closest chunks and has Claude answer from them, with source pages."""
+
 import json
 import re
 import sys
@@ -262,15 +264,13 @@ def ask(query,collection, min_score=MIN_SCORE):
 
     print("\nRunning query...")
     chunks = retrieve(query, collection)
-    # print("Raw scores:", [(c["page"], c["score"]) for c in chunks])  # ← add this
     chunks_dict = [c for c in chunks if c["score"] > min_score]
 
-    if not chunks_dict:                          # ← add this
+    if not chunks_dict:
         return {
             "answer": "I could not find relevant information in the document.",
             "sources": []
         }
-    # print(json.dumps(chunks_dict, ensure_ascii=False, indent=2))
 
     context = format_context(chunks_dict)
 
