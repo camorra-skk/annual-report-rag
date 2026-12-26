@@ -75,8 +75,13 @@ Tested on the Infosys FY2026 Integrated Annual Report (383 pages, 3,444 chunks):
 
 - *"How does Infosys plan to use AI in its operations?"*
 - *"What are the key business risks?"*
-- *"What is the total revenue in fiscal 2026?"*
 - *"Who is the CEO of Infosys?"*
+
+## Known limitations
+
+Retrieval is strongest on descriptive, topic-level questions and weaker on exact figures. On a five-question test set against the Infosys report, three questions found the answer in the top 3 chunks and two did not: total revenue for FY2026 and the employee attrition rate. Both answers sit in tables or number-heavy passages, which a small embedding model (all-MiniLM-L6-v2) matches poorly. Raising `top_k` from 3 to 10 did not fix the attrition miss and surfaced the revenue answer only at rank 7.
+
+Likely next steps: hybrid keyword + semantic search, and table-aware chunking.
 
 ## Key design decisions
 
